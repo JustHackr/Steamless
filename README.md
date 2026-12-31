@@ -1,3 +1,29 @@
+# Steamless (macOS .NET 10 Port)
+
+<div align="center">
+    <a href="https://github.com/JustHackr/Steamless/releases"><img src="https://img.shields.io/badge/platform-macOS%20(arm64%20%2F%20x64)-black?style=for-the-badge&logo=apple" alt="macOS" /></a>
+    <a href="macos/Steamless.CLI.csproj"><img src="https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet" alt=".NET 10" /></a>
+    <a href="https://github.com/atom0s/Steamless"><img src="https://img.shields.io/badge/upstream-v3.1.0.5-blue?style=for-the-badge" alt="upstream" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-CCA--NCND%20v4-blue?style=for-the-badge" alt="license" /></a>
+</div>
+
+This fork packages **atom0s's Steamless v3.1.0.5** as a native **macOS `.NET 10` CLI tool and `.app` bundle** — no Windows VM or Wine layer required to strip SteamStub DRM before launching games through CrossOver, BridgePlay, or Whisky.
+
+### What Changed for macOS
+- Added [macos/Steamless.CLI.csproj](macos/Steamless.CLI.csproj) targeting `net10.0`, referencing NuGet `SharpDisasm` `1.1.11`, and compiling `Steamless.CLI`, `Steamless.API`, and all 7 unpacker plugins (`Variant10`–`Variant31`, `x86` & `x64`) without WPF dependencies (`ViewModelBase.cs`, `NavigatedEventArgs.cs`).
+- Added [macos/build-app.sh](macos/build-app.sh) to build `Steamless.CLI.dll` and wrap it into a clickable `Steamless.app` bundle (`Contents/MacOS/Steamless`) that prints usage in Terminal when double-clicked or passes CLI flags straight through.
+
+### macOS Quick Start
+1. Install the [.NET 10 Runtime / SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+2. Download `Steamless.macOS.v3.1.0.5.zip` from [Releases](https://github.com/JustHackr/Steamless/releases) (or build locally with `./macos/build-app.sh`).
+3. Move `Steamless.app` to `~/Applications/` and run:
+
+```zsh
+~/Applications/Steamless.app/Contents/MacOS/Steamless --keepbind --keepstub "/path/to/Game.exe"
+```
+
+---
+
 <div align="center">
     <img width="200" src="https://github.com/atom0s/Steamless/raw/master/repo/steamless.png" alt="steamless">
     </br>
@@ -12,7 +38,7 @@
     <a href="https://patreon.com/atom0s"><img src="https://img.shields.io/badge/sponsor-Patreon-blue?style=for-the-badge" alt="paypal" /></a>
 </div>
 
-# Steamless
+# Steamless (Upstream)
 
 Steamless is a DRM remover of the various SteamStub variants applied to applications and games released on Steam via the DRM tool in the Steamworks SDK.
 
