@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>Steamless.CLI</AssemblyName>
+    <RootNamespace>Steamless.CLI</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Steamless.CLI/**/*.cs" />
+    <Compile Include="../Steamless.API/**/*.cs" />
+    <Compile Include="../Steamless.Unpacker.Variant10.x86/**/*.cs" />
+    <Compile Include="../Steamless.Unpacker.Variant20.x86/**/*.cs" />
+    <Compile Include="../Steamless.Unpacker.Variant21.x86/**/*.cs" />
+    <Compile Include="../Steamless.Unpacker.Variant30.x86/**/*.cs" />
+    <Compile Include="../Steamless.Unpacker.Variant30.x64/**/*.cs" />
+    <Compile Include="../Steamless.Unpacker.Variant31.x86/**/*.cs" />
+    <Compile Include="../Steamless.Unpacker.Variant31.x64/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="../**/obj/**" />
+    <Compile Remove="../**/bin/**" />
+    <Compile Remove="../**/Properties/AssemblyInfo.cs" />
+    <Compile Remove="../Steamless.API/Model/ViewModelBase.cs" />
+    <Compile Remove="../Steamless.API/Model/NavigatedEventArgs.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="SharpDisasm" Version="1.1.11" />
+  </ItemGroup>
+</Project>
